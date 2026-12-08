@@ -1,3 +1,4 @@
+
 # Phase 4 — Inference + RAG-powered chat app
 
 > New to the lab, or unsure how this phase fits? Read the **[project map](../README.md)** first — it shows what every phase builds and which later phases depend on it.

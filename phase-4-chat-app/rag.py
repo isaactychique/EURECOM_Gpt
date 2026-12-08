@@ -70,7 +70,23 @@ def rank_topk(tfidf_rows: list[tuple[str, int, float]], k: int = 3) -> list[int]
     -> scores {12: 7.4, 7: 2.9} -> ``[12, 7]``.
     """
     # TODO: sum tfidf per doc_id, sort by score descending (ties by doc_id), return top-k ids.
-    raise NotImplementedError("Phase 4: implement rank_topk()")
+    #raise NotImplementedError("Phase 4: implement rank_topk()")
+
+
+    # Step 1: Sum the TF-IDF scores for each document
+    scores: dict[int, float] = {}
+
+    for term, doc_id, tfidf in tfidf_rows:
+        scores[doc_id] = scores.get(doc_id, 0.0) + tfidf
+
+    # Step 2: Sort by score descending, then doc_id ascending
+    ranked_docs = sorted(
+        scores.items(),
+        key=lambda item: (-item[1], item[0])
+    )
+
+    # Step 3: Return the top-k document IDs
+    return [doc_id for doc_id, score in ranked_docs[:max(0, k)]]
 
 
 def build_rag_prompt(query: str, context_texts: list[str]) -> str:
@@ -99,4 +115,19 @@ def build_rag_prompt(query: str, context_texts: list[str]) -> str:
     """
     # TODO: join context_texts with blank lines under a "Context:" header, then add
     #       "User: <query>" and a final "Assistant:" line.
-    raise NotImplementedError("Phase 4: implement build_rag_prompt()")
+    #raise NotImplementedError("Phase 4: implement build_rag_prompt()")
+    
+    # Step 1: Join the retrieved documents with blank lines
+    context = "\n\n".join(context_texts)
+
+    # Step 2: Build the complete prompt
+    prompt = (
+        f"Context:\n"
+        f"{context}\n\n"
+        f"User: {query}\n"
+        f"Assistant:"
+    )
+
+    return prompt
+
+
